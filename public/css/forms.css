@@ -1,0 +1,152 @@
+/* ========================================
+   FORMS - Airbnb Style
+   ======================================== */
+.form-card {
+  background-color: var(--airbnb-white);
+  border: 1px solid var(--airbnb-silver);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-light);
+}
+
+.form-heading {
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--airbnb-hackberry);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.form-heading i {
+  color: var(--airbnb-rausch);
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--airbnb-hackberry);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.form-control {
+  border: 1px solid var(--airbnb-silver);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 1rem;
+  color: var(--airbnb-hackberry);
+  transition: var(--transition);
+}
+
+.form-control::placeholder {
+  color: var(--airbnb-foggy);
+}
+
+.form-control:hover {
+  border-color: var(--airbnb-hackberry);
+}
+
+.form-control:focus {
+  border-color: var(--airbnb-hackberry);
+  box-shadow: 0 0 0 2px var(--airbnb-hackberry);
+  outline: none;
+}
+
+.input-group-text {
+  background-color: #F7F7F7;
+  border: 1px solid var(--airbnb-silver);
+  border-right: none;
+  color: var(--airbnb-hof);
+  padding: 14px 16px;
+}
+
+.input-group .form-control {
+  border-left: none;
+}
+
+.input-group:focus-within .input-group-text {
+  border-color: var(--airbnb-hackberry);
+}
+
+/* Edit Page - Image Preview */
+.edit-image-preview {
+  position: relative;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #F7F7F7;
+}
+
+.edit-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: var(--transition);
+}
+
+.edit-image-preview:hover img {
+  transform: scale(1.02);
+}
+
+.edit-image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 12px 16px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  color: var(--airbnb-white);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.edit-image-overlay i {
+  font-size: 1rem;
+}
+
+.edit-upload-box {
+  position: relative;
+}
+
+.edit-upload-hint {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--airbnb-foggy);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.edit-upload-hint i {
+  color: var(--airbnb-rausch);
+}
+
+/* Primary Button - Airbnb Pink Gradient */
+.add-btn,
+.btn-airbnb {
+  background: linear-gradient(to right, #E61E4D 0%, #E31C5F 50%, #D70466 100%);
+  border: none !important;
+  color: var(--airbnb-white) !important;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 14px 24px;
+  border-radius: 8px;
+  transition: var(--transition);
+}
+
+.add-btn:hover,
+.btn-airbnb:hover {
+  background: linear-gradient(to right, #d91a47 0%, #d11955 50%, #c5035d 100%);
+  box-shadow: var(--shadow-medium);
+  transform: scale(1.01);
+}
+
+.add-btn:active,
+.btn-airbnb:active {
+  transform: scale(0.98);
+}

@@ -1,0 +1,47 @@
+/* ========================================
+   CATEGORY FILTER BAR - Airbnb Style
+   ======================================== */
+.category-bar {
+  display: flex;
+  gap: 24px;
+  padding: 16px 0;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--airbnb-kazan);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.category-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.category-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 56px;
+  padding: 8px 4px;
+  text-decoration: none;
+  color: var(--airbnb-foggy);
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  transition: var(--transition);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.category-item i {
+  font-size: 1.5rem;
+}
+
+.category-item:hover {
+  color: var(--airbnb-hackberry);
+  border-bottom-color: var(--airbnb-silver);
+}
+
+.category-item.active {
+  color: var(--airbnb-hackberry);
+  border-bottom-color: var(--airbnb-hackberry);
+}

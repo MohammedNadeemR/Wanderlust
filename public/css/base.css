@@ -1,0 +1,99 @@
+/* ========================================
+   AIRBNB-STYLE DESIGN SYSTEM
+   Wanderlust - Vacation Rental Platform
+   ======================================== */
+
+/* CSS Variables - Airbnb Color Palette */
+:root {
+  --airbnb-rausch: #FF385C;
+  --airbnb-babu: #00A699;
+  --airbnb-arches: #FC642D;
+  --airbnb-hof: #484848;
+  --airbnb-foggy: #767676;
+  --airbnb-hackberry: #222222;
+  --airbnb-kazan: #EBEBEB;
+  --airbnb-silver: #DDDDDD;
+  --airbnb-white: #FFFFFF;
+  --star-gold: #FFB400;
+  --success: #008A05;
+  --error: #C13515;
+  --shadow-light: 0 1px 2px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-medium: 0 6px 16px rgba(0, 0, 0, 0.12);
+  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.2);
+  --border-radius: 12px;
+  --border-radius-lg: 16px;
+  --transition: all 0.2s ease;
+}
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Roboto", "Helvetica Neue", sans-serif;
+  font-weight: 400;
+  color: var(--airbnb-hackberry);
+  background-color: var(--airbnb-white);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  flex: 1;
+  max-width: 1280px;
+  padding: 0 24px;
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+.text-airbnb {
+  color: var(--airbnb-rausch) !important;
+}
+
+.bg-airbnb {
+  background-color: var(--airbnb-rausch) !important;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection Color */
+::selection {
+  background-color: var(--airbnb-rausch);
+  color: var(--airbnb-white);
+}
+
+/* Focus Ring Override */
+:focus-visible {
+  outline: 2px solid var(--airbnb-hackberry);
+  outline-offset: 2px;
+}
+
+/* Loading Animation */
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--border-radius);
+}
+
+/* Responsive - Container */
+@media (max-width: 992px) {
+  .container {
+    padding: 0 16px;
+  }
+}

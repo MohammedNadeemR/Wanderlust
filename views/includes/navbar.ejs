@@ -1,0 +1,62 @@
+<%# ============================================================ %>
+<%# includes/navbar.ejs — Navigation Bar (included on every page) %>
+<%# ============================================================ %>
+<%# Contains: brand logo, search bar, navigation links,           %>
+<%# "Become a Host" button, and conditional auth links:            %>
+<%#   - Guest: shows Sign Up / Log In                             %>
+<%#   - Logged in: shows Log Out                                  %>
+<%# ============================================================ %>
+
+<nav class="navbar navbar-expand-md">
+  <div class="container-fluid">
+    <!-- Brand Logo & Name -->
+    <a class="navbar-brand d-flex align-items-center" href="/listings">
+      <i class="fa-regular fa-compass brand-icon"></i>
+      <span class="brand-name ms-2">Wanderlust</span>
+    </a>
+
+    <!-- Mobile Toggle Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <!-- Search Bar — sends GET /listings?q=<search term> -->
+      <form action="/listings" method="get" class="navbar-search ms-auto">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" name="q" placeholder="Search destinations..." class="search-input" autocomplete="off">
+          <button type="submit" class="search-btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+      </form>
+
+      <!-- Navigation Links -->
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings">Explore</a>
+        <a class="nav-link" href="/listings/new">Add Listing</a>
+        <% if (currUser) { %>
+          <a class="nav-link" href="/favorites">Favorites</a>
+        <% } %>
+      </div>
+
+      <!-- Become a Host Button -->
+      <div class="navbar-nav ms-3">
+        <a href="/listings/new" class="btn navbar-btn airbnb-host-btn">Become a Host</a>
+      </div>
+
+      <!-- Auth Links — conditional based on login state -->
+      <div class="navbar-nav ms-3">
+        <% if (!currUser) { %>
+          <!-- Guest: show signup/login -->
+          <a class="nav-link" href="/signup">Sign Up</a>
+          <a class="nav-link" href="/login">Log In</a>
+        <% } else { %>
+          <!-- Logged in: show logout -->
+          <a class="nav-link" href="/logout">Log Out</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

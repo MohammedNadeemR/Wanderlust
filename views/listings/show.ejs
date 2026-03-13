@@ -1,0 +1,287 @@
+<%# ============================================================ %>
+<%# listings/show.ejs — Single Listing Detail Page                %>
+<%# ============================================================ %>
+<%# Shows full details for one listing:                           %>
+<%#   1. Title, location, and country                             %>
+<%#   2. Hero image                                               %>
+<%#   3. Owner info & description                                 %>
+<%#   4. Price card with booking calendar (Flatpickr),            %>
+<%#      cost breakdown (service fee, GST), and Reserve button    %>
+<%#   5. Owner-only: Edit / Delete buttons                        %>
+<%#   6. Interactive Mapbox map pinned to listing coordinates     %>
+<%#   7. Reviews section — form to submit + list of existing      %>
+<%# Data passed from controller: listing (populated with          %>
+<%#   reviews→author, owner), mapToken                            %>
+<%# ============================================================ %>
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4">
+    <div class="col-lg-8 offset-lg-2">
+        <!-- ========== Title Section ========== -->
+        <h1 class="listing-title"><%= listing.title %></h1>
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <span style="font-size: 0.9375rem;">
+                <i class="fa-solid fa-star" style="color: #222;"></i> New
+            </span>
+            <span style="color: #767676;">&middot;</span>
+            <span style="font-size: 0.9375rem; color: #767676; text-decoration: underline; cursor: pointer;">
+                <%= listing.location %>, <%= listing.country %>
+            </span>
+        </div>
+        
+        <!-- ========== Hero Image ========== -->
+        <!-- Full-width cover photo of the listing -->
+        <div class="show-card">
+            <img src="<%= listing.image.url %>" class="show-img" alt="<%= listing.title %>">
+        </div>
+
+        <!-- ========== Info Section ========== -->
+        <!-- Left col: owner info, description  |  Right col: price card + booking -->
+        <div class="listing-info">
+            <div class="row">
+                <div class="col-md-7">
+                    <div class="d-flex align-items-center gap-3 mb-3 pb-3" style="border-bottom: 1px solid #EBEBEB;">
+                        <div class="reviewer-avatar-modern">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div>
+                            <h5 style="margin: 0; font-weight: 600;">Owned by <i><%= listing.owner ? listing.owner.username : "Unknown" %></i></h5>
+                            <span style="color: #767676; font-size: 0.9375rem;">Guests &middot; Bedrooms &middot; Beds &middot; Bath</span>
+                        </div>
+                    </div>
+                    <h4>About this place</h4>
+                    <p class="listing-description"><%= listing.description %></p>
+                </div>
+                <div class="col-md-5">
+                    <div class="price-card p-4">
+                        <div class="d-flex align-items-baseline gap-1 mb-2">
+                            <h3 class="price-tag mb-0">&#8377;<%= listing.price.toLocaleString("en-IN") %></h3>
+                            <span style="color: #767676;">night</span>
+                        </div>
+                        <hr>
+                        <!-- Check-in / Check-out Calendar (Flatpickr date pickers) -->
+                        <!-- Dates feed into booking.js which calculates nights, fees, GST, and total -->
+                        <div class="booking-dates">
+                            <div class="date-field">
+                                <label>CHECK-IN</label>
+                                <input type="text" id="checkin" placeholder="Add date" readonly>
+                            </div>
+                            <div class="date-divider"></div>
+                            <div class="date-field">
+                                <label>CHECKOUT</label>
+                                <input type="text" id="checkout" placeholder="Add date" readonly>
+                            </div>
+                        </div>
+                        <div id="booking-summary" class="booking-summary" style="display:none;">
+                            <div class="summary-line d-flex justify-content-between mb-2">
+                                <span class="summary-label">&#8377;<%= listing.price.toLocaleString("en-IN") %> x <span id="num-nights">0</span> nights</span>
+                                <span id="base-price">&#8377;0</span>
+                            </div>
+                            <div class="summary-line d-flex justify-content-between mb-2">
+                                <span class="summary-label">Service fee <i class="fa-solid fa-circle-info" style="color:var(--airbnb-foggy);font-size:0.75rem;cursor:help;" title="Helps us run the platform"></i></span>
+                                <span id="service-fee">&#8377;0</span>
+                            </div>
+                            <div class="summary-line d-flex justify-content-between mb-2">
+                                <span class="summary-label">GST (18%)</span>
+                                <span id="gst-amount">&#8377;0</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between" style="font-weight:700;font-size:1.05rem;">
+                                <span>Total before taxes</span>
+                                <span id="total-price">&#8377;0</span>
+                            </div>
+                            <div class="d-flex justify-content-between mt-1" style="font-weight:700;color:var(--airbnb-rausch);font-size:1.1rem;">
+                                <span>Total (incl. taxes)</span>
+                                <span id="total-final">&#8377;0</span>
+                            </div>
+                        </div>
+                        <button class="btn add-btn w-100 mt-3" id="reserve-btn">
+                            <i class="fa-solid fa-calendar-check"></i> Reserve
+                        </button>
+                        <p class="text-center mt-2" style="font-size:0.8rem; color:var(--airbnb-foggy);">You won't be charged yet</p>
+                        <% if (currUser) { %>
+                        <a href="/listings/<%= listing._id %>/favorite?redirect=<%= encodeURIComponent('/listings/' + listing._id) %>" class="btn btn-outline-dark w-100 mt-2">
+                            <% if (isFavorite) { %>
+                                <i class="fa-solid fa-heart"></i> Saved
+                            <% } else { %>
+                                <i class="fa-regular fa-heart"></i> Save
+                            <% } %>
+                        </a>
+                        <% } %>
+                        <!-- ========== Owner-Only Actions ========== -->
+                        <!-- Edit & Delete buttons — only visible if the logged-in user owns this listing -->
+                        <% if(currUser && listing.owner && listing.owner._id.equals(currUser._id)) {%>
+                        <hr>
+                        <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark w-100 mb-2">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit Listing
+                        </a>
+                        <form method="post" action="/listings/<%= listing._id %>?_method=delete">
+                            <button class="btn btn-outline-danger w-100">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </button>
+                        </form>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== Map Section ========== -->
+        <!-- Mapbox GL map centred on the listing's geocoded coordinates -->
+        <div class="map-section mt-4">
+            <h4><i class="fa-solid fa-location-dot" style="color: var(--airbnb-rausch);"></i> Where you'll be</h4>
+            <p style="color: var(--airbnb-foggy); margin-bottom: 16px;"><%= listing.location %>, <%= listing.country %></p>
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <!-- ========== Reviews Section ========== -->
+    <!-- Contains: review submission form (logged-in users only), -->
+    <!-- reviews summary (count + average rating), and the reviews grid -->
+    <div class="col-lg-8 offset-lg-2 mt-4">
+        <div class="reviews-section">
+            <div class="section-header">
+                <h3 class="section-title">
+                    <i class="fa-solid fa-star"></i> Reviews
+                </h3>
+            </div>
+
+            <!-- ========== Review Form ========== -->
+            <!-- Only shown to logged-in users; POSTs to /listings/:id/reviews -->
+            <!-- Star rating (radio buttons 1-5) + comment textarea (max 500 chars) -->
+             <% if (currUser) { %>
+                <div class="review-form-card">
+                    <h5 class="form-card-title">Share Your Experience</h5>
+                    <form action="/listings/<%= listing._id %>/reviews" method="post" class="review-form needs-validation" novalidate>
+                        <div class="rating-input-group mb-3">
+                            <label class="rating-label">Your Rating <span class="text-danger">*</span></label>
+                            <div class="star-rating">
+                                <input type="radio" id="star5" name="review[rating]" value="5" required>
+                                <label for="star5" class="star-label"><i class="fa-solid fa-star"></i></label>
+                                <input type="radio" id="star4" name="review[rating]" value="4">
+                                <label for="star4" class="star-label"><i class="fa-solid fa-star"></i></label>
+                                <input type="radio" id="star3" name="review[rating]" value="3" checked>
+                                <label for="star3" class="star-label"><i class="fa-solid fa-star"></i></label>
+                                <input type="radio" id="star2" name="review[rating]" value="2">
+                                <label for="star2" class="star-label"><i class="fa-solid fa-star"></i></label>
+                                <input type="radio" id="star1" name="review[rating]" value="1">
+                                <label for="star1" class="star-label"><i class="fa-solid fa-star"></i></label>
+                            </div>
+                            <div class="invalid-feedback">Please select a rating.</div>
+                        </div>
+                        <div class="comment-input-group mb-3">
+                            <label for="comment" class="form-label">Your Review <span class="text-danger">*</span></label>
+                            <textarea 
+                            id="comment" 
+                            name="review[comment]" 
+                            rows="4" 
+                            class="form-control review-textarea" 
+                            required
+                            minlength="1"
+                            maxlength="500"
+                            placeholder="Tell others about your experience..."
+                            ></textarea>
+                            <div class="invalid-feedback">Please write a review (1-500 characters).</div>
+                            <div class="form-text text-muted">Maximum 500 characters</div>
+                        </div>
+                        <button type="submit" class="btn submit-review-btn">
+                            <i class="fa-solid fa-paper-plane"></i> Submit Review
+                        </button>
+                    </form>
+                </div>
+                <% } %>
+
+            <!-- ========== Reviews List ========== -->
+            <!-- If reviews exist: show summary stats (count + average) then a grid of review cards -->
+            <!-- Each card shows: avatar, author name, date, star rating, comment, delete button -->
+            <% if (listing.reviews && listing.reviews.length > 0) { %>
+                <div class="reviews-summary mb-4">
+                    <div class="summary-stats">
+                        <div class="stat-item">
+                            <span class="stat-number"><%= listing.reviews.length %></span>
+                            <span class="stat-label">Review<%= listing.reviews.length > 1 ? 's' : '' %></span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <i class="fa-solid fa-star star-filled"></i>
+                            <span class="stat-number">
+                                <%= (listing.reviews.reduce((sum, r) => sum + r.rating, 0) / listing.reviews.length).toFixed(1) %>
+                            </span>
+                            <span class="stat-label">Average</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reviews-grid">
+                    <% for (let review of listing.reviews) { %>
+                        <div class="review-card-modern">
+                            <div class="review-card-header">
+                                <div class="reviewer-info-modern">
+                                    <div class="reviewer-avatar-modern">
+                                        <i class="fa-solid fa-user-circle"></i>
+                                    </div>
+                                    <div class="reviewer-details">
+                                        <span class="reviewer-name-modern"><%= review.author ? review.author.username : 'Anonymous' %></span>
+                                        <div class="review-meta">
+                                            <span class="review-date">
+                                                <i class="fa-regular fa-calendar"></i>
+                                                <%= review.createdAt ? new Date(review.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recent' %>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="review-rating-badge">
+                                    <span class="rating-number"><%= review.rating %></span>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="review-stars-display">
+                                <% for (let i = 1; i <= 5; i++) { %>
+                                    <i class="fa-solid fa-star <%= i <= review.rating ? 'star-active' : 'star-inactive' %>"></i>
+                                <% } %>
+                            </div>
+                            
+                            <div class="review-content">
+                                <p class="review-text"><%= review.comment %></p>
+                            </div>
+                            
+                            <div class="review-card-footer">
+                                <form method="post" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE" class="delete-review-form">
+                                    <button type="submit" class="btn btn-delete-review">
+                                        <i class="fa-solid fa-trash-can"></i> Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            <% } else { %>
+                <div class="no-reviews-modern">
+                    <div class="no-reviews-icon">
+                        <i class="fa-regular fa-comment-dots"></i>
+                    </div>
+                    <h5>No Reviews Yet</h5>
+                    <p>Be the first to share your experience with this place!</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<!-- ========== Pass Data to Client-Side JS ========== -->
+<!-- mapToken: Mapbox access token -->
+<!-- listing: full listing JSON (used by map.js to place the pin) -->
+<!-- coordinates: [lng, lat] from GeoJSON geometry -->
+<!-- listingPrice: nightly price (used by booking.js for cost calculation) -->
+<script>
+    const mapToken = '<%= mapToken %>';
+    const listing = <%- JSON.stringify(listing).replace(/</g, '\\u003c') %>;
+    const coordinates = listing.geometry.coordinates;
+    const listingPrice = <%= listing.price %>;
+</script>
+<!-- map.js: renders the single-listing Mapbox map -->
+<script src="/js/map.js"></script>
+<!-- booking.js: handles Flatpickr calendar, night count, fee calculation -->
+<script src="/js/booking.js"></script>

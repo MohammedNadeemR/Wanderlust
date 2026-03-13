@@ -1,0 +1,50 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="listings-heading">Your Saved Listings</h2>
+            <a href="/listings" class="btn add-btn">
+                <i class="fa-solid fa-compass"></i> Explore More
+            </a>
+        </div>
+    </div>
+</div>
+
+<% if (!favorites || favorites.length === 0) { %>
+    <div class="no-results-box">
+        <i class="fa-regular fa-heart" style="font-size: 2.5rem; color: var(--airbnb-silver);"></i>
+        <h4 style="margin-top: 16px; color: var(--airbnb-hof);">No saved listings yet</h4>
+        <p style="color: var(--airbnb-foggy);">Tap the heart icon on any listing to add it here.</p>
+        <a href="/listings" class="btn add-btn mt-2">Browse listings</a>
+    </div>
+<% } else { %>
+<div class="listings-grid">
+    <% for (let listing of favorites) { %>
+    <a href="/listings/<%= listing._id %>" class="listing-link">
+        <div class="listing-card">
+            <div class="card-img-wrapper">
+                <img src="<%= listing.image.url %>" class="card-img" alt="<%= listing.title %>" loading="lazy">
+                <% if (listing.category) { %>
+                    <span class="card-category-badge"><%= listing.category %></span>
+                <% } %>
+            </div>
+            <div class="card-info">
+                <div class="card-header-row">
+                    <h3 class="card-title"><%= listing.title %></h3>
+                    <div class="card-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span>New</span>
+                    </div>
+                </div>
+                <p class="card-location"><%= listing.location %>, <%= listing.country %></p>
+                <p class="card-price">
+                    <span class="price-amount">&#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %></span>
+                    <span class="price-night">night</span>
+                </p>
+            </div>
+        </div>
+    </a>
+    <% } %>
+</div>
+<% } %>

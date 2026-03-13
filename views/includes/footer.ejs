@@ -1,0 +1,134 @@
+<%# ============================================================ %>
+<%# includes/footer.ejs — Site Footer (included on every page)    %>
+<%# ============================================================ %>
+<%# Sections:                                                     %>
+<%#   1. Inspiration grid — quick-search links to popular cities  %>
+<%#   2. Footer columns — Support, Hosting, Wanderlust links      %>
+<%#   3. Bottom bar — copyright, legal links, locale/currency,    %>
+<%#      social media icons                                       %>
+<%# Tab switching (Popular, Arts, Outdoors…) is handled by the    %>
+<%# inline <script> at the bottom of this file.                   %>
+<%# ============================================================ %>
+
+<footer class="site-footer">
+    <div class="container">
+        <!-- ========== Inspiration Section ========== -->
+        <!-- Quick-link grid to popular destinations (each links to /listings?q=...) -->
+        <div class="footer-inspiration">
+            <h5 class="footer-section-title">Inspiration for future getaways</h5>
+            <div class="inspiration-tabs">
+                <button class="inspiration-tab active" data-tab="popular">Popular</button>
+                <button class="inspiration-tab" data-tab="arts">Arts & Culture</button>
+                <button class="inspiration-tab" data-tab="outdoors">Outdoors</button>
+                <button class="inspiration-tab" data-tab="mountains">Mountains</button>
+                <button class="inspiration-tab" data-tab="beach">Beach</button>
+                <button class="inspiration-tab" data-tab="unique">Unique stays</button>
+            </div>
+            <div class="inspiration-grid" id="inspirationGrid">
+                <a href="/listings?q=goa" class="inspiration-item">
+                    <span class="inspiration-city">Goa</span>
+                    <span class="inspiration-detail">Beach & nightlife</span>
+                </a>
+                <a href="/listings?q=manali" class="inspiration-item">
+                    <span class="inspiration-city">Manali</span>
+                    <span class="inspiration-detail">Mountain retreat</span>
+                </a>
+                <a href="/listings?q=jaipur" class="inspiration-item">
+                    <span class="inspiration-city">Jaipur</span>
+                    <span class="inspiration-detail">Heritage & castles</span>
+                </a>
+                <a href="/listings?q=paris" class="inspiration-item">
+                    <span class="inspiration-city">Paris</span>
+                    <span class="inspiration-detail">Iconic city</span>
+                </a>
+                <a href="/listings?q=bali" class="inspiration-item">
+                    <span class="inspiration-city">Bali</span>
+                    <span class="inspiration-detail">Tropical paradise</span>
+                </a>
+                <a href="/listings?q=tokyo" class="inspiration-item">
+                    <span class="inspiration-city">Tokyo</span>
+                    <span class="inspiration-detail">Culture & food</span>
+                </a>
+            </div>
+        </div>
+
+        <hr class="footer-divider">
+
+        <!-- ========== Main Footer Columns ========== -->
+        <!-- Three columns: Support links, Hosting links, Wanderlust company links -->
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h6 class="footer-heading">Support</h6>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">AirCover</a></li>
+                    <li><a href="#">Anti-discrimination</a></li>
+                    <li><a href="#">Disability support</a></li>
+                    <li><a href="#">Cancellation options</a></li>
+                    <li><a href="#">Report neighbourhood concern</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h6 class="footer-heading">Hosting</h6>
+                <ul class="footer-links">
+                    <li><a href="/listings/new">Wanderlust your home</a></li>
+                    <li><a href="#">AirCover for Hosts</a></li>
+                    <li><a href="#">Hosting resources</a></li>
+                    <li><a href="#">Community forum</a></li>
+                    <li><a href="#">Hosting responsibly</a></li>
+                    <li><a href="#">Join a free Hosting class</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h6 class="footer-heading">Wanderlust</h6>
+                <ul class="footer-links">
+                    <li><a href="#">Newsroom</a></li>
+                    <li><a href="#">New features</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Investors</a></li>
+                    <li><a href="#">Gift cards</a></li>
+                    <li><a href="#">Emergency stays</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="footer-divider">
+
+        <!-- ========== Bottom Bar ========== -->
+        <!-- Copyright, legal links (Privacy, Terms, Sitemap), locale/currency, social icons -->
+        <div class="footer-bottom">
+            <div class="footer-bottom-left">
+                <span class="copyright">&copy; 2026 Wanderlust, Inc.</span>
+                <span class="footer-dot">&middot;</span>
+                <a href="#" class="footer-legal-link">Privacy</a>
+                <span class="footer-dot">&middot;</span>
+                <a href="#" class="footer-legal-link">Terms</a>
+                <span class="footer-dot">&middot;</span>
+                <a href="#" class="footer-legal-link">Sitemap</a>
+            </div>
+            <div class="footer-bottom-right">
+                <div class="footer-locale">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>English (IN)</span>
+                </div>
+                <div class="footer-currency">
+                    <span>&#8377; INR</span>
+                </div>
+                <div class="footer-socials">
+                    <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('.inspiration-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+            document.querySelector('.inspiration-tab.active').classList.remove('active');
+            tab.classList.add('active');
+        });
+    });
+</script>

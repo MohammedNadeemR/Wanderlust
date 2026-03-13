@@ -1,0 +1,100 @@
+/* ========================================
+   BOOKING CALENDAR - Airbnb Style
+   ======================================== */
+.booking-dates {
+  display: flex;
+  border: 1px solid var(--airbnb-hackberry);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.date-field {
+  flex: 1;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.date-field label {
+  display: block;
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--airbnb-hackberry);
+  margin-bottom: 2px;
+  cursor: pointer;
+}
+
+.date-field input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.875rem;
+  color: var(--airbnb-hackberry);
+  font-family: inherit;
+  width: 100%;
+  cursor: pointer;
+  padding: 0;
+}
+
+.date-field input::placeholder {
+  color: var(--airbnb-foggy);
+}
+
+.date-field:hover {
+  background: #f7f7f7;
+}
+
+.date-divider {
+  width: 1px;
+  background: var(--airbnb-hackberry);
+}
+
+.booking-summary {
+  background: #f7f7f7;
+  border-radius: 10px;
+  padding: 16px;
+  font-size: 0.9rem;
+  color: var(--airbnb-hof);
+}
+
+.booking-summary hr {
+  border-color: var(--airbnb-silver);
+}
+
+.summary-label {
+  color: var(--airbnb-hof);
+}
+
+.summary-line span:last-child {
+  font-weight: 500;
+}
+
+/* Flatpickr Airbnb overrides */
+.flatpickr-calendar {
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-hover) !important;
+  border: none !important;
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+  background: var(--airbnb-hackberry) !important;
+  border-color: var(--airbnb-hackberry) !important;
+}
+
+.flatpickr-day:hover {
+  background: #f7f7f7 !important;
+  border-color: var(--airbnb-hackberry) !important;
+}
+
+.flatpickr-day.today {
+  border-color: var(--airbnb-rausch) !important;
+}
+
+.flatpickr-months .flatpickr-month {
+  color: var(--airbnb-hackberry) !important;
+}

@@ -1,0 +1,25 @@
+/* ========================================
+   Wanderlust - Main Stylesheet
+   Modular CSS Architecture
+   ======================================== */
+
+/* Core */
+@import url("base.css");
+@import url("navbar.css");
+@import url("footer.css");
+
+/* Components */
+@import url("cards.css");
+@import url("forms.css");
+@import url("categories.css");
+@import url("filters.css");
+@import url("alerts.css");
+
+/* Pages */
+@import url("show.css");
+@import url("error.css");
+@import url("reviews.css");
+
+/* Features */
+@import url("map.css");
+@import url("booking.css");

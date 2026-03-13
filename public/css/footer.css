@@ -1,0 +1,261 @@
+/* ========================================
+   FOOTER - Airbnb Style (Redesigned)
+   ======================================== */
+.site-footer {
+  background-color: #F7F7F7;
+  color: var(--airbnb-hackberry);
+  margin-top: 48px;
+  border-top: 2px solid var(--airbnb-silver);
+  padding-top: 48px;
+  padding-bottom: 24px;
+}
+
+/* Inspiration Section */
+.footer-inspiration {
+  padding-bottom: 32px;
+}
+
+.footer-section-title {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--airbnb-hackberry);
+  margin-bottom: 20px;
+  letter-spacing: -0.02em;
+}
+
+.inspiration-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  margin-bottom: 24px;
+  padding-bottom: 0;
+}
+
+.inspiration-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.inspiration-tab {
+  background: var(--airbnb-white);
+  border: 1px solid var(--airbnb-silver);
+  padding: 8px 18px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--airbnb-hof);
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: 20px;
+  transition: var(--transition);
+}
+
+.inspiration-tab:hover {
+  background: var(--airbnb-kazan);
+  border-color: var(--airbnb-hackberry);
+  color: var(--airbnb-hackberry);
+}
+
+.inspiration-tab.active {
+  background: var(--airbnb-hackberry);
+  border-color: var(--airbnb-hackberry);
+  color: var(--airbnb-white);
+}
+
+.inspiration-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+
+.inspiration-item {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  padding: 8px 0;
+  transition: var(--transition);
+}
+
+.inspiration-item:hover .inspiration-city {
+  text-decoration: underline;
+  color: var(--airbnb-rausch);
+}
+
+.inspiration-city {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--airbnb-hackberry);
+}
+
+.inspiration-detail {
+  font-size: 0.8125rem;
+  color: var(--airbnb-foggy);
+}
+
+/* Footer Columns */
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding: 32px 0;
+}
+
+.footer-heading {
+  color: var(--airbnb-hackberry);
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 16px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  color: var(--airbnb-hof);
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--airbnb-hackberry);
+  text-decoration: underline;
+}
+
+/* Footer Divider */
+.footer-divider {
+  border-color: var(--airbnb-silver);
+  margin: 0;
+}
+
+/* Footer Bottom Bar */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-bottom-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.copyright {
+  color: var(--airbnb-hof);
+  font-size: 0.8125rem;
+  margin: 0;
+}
+
+.footer-dot {
+  color: var(--airbnb-foggy);
+  font-size: 0.75rem;
+}
+
+.footer-legal-link {
+  color: var(--airbnb-hof);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  transition: var(--transition);
+  margin: 0;
+}
+
+.footer-legal-link:hover {
+  text-decoration: underline;
+  color: var(--airbnb-hackberry);
+}
+
+.footer-bottom-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-locale,
+.footer-currency {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--airbnb-hackberry);
+  cursor: pointer;
+}
+
+.footer-locale i {
+  font-size: 1rem;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 12px;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: transparent;
+  border: none;
+  border-radius: 50%;
+  color: var(--airbnb-hackberry);
+  text-decoration: none;
+  transition: var(--transition);
+  font-size: 1rem;
+}
+
+.social-link:hover {
+  color: var(--airbnb-rausch);
+  transform: translateY(-2px);
+}
+
+/* Footer Responsive */
+@media (max-width: 992px) {
+  .inspiration-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .inspiration-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .footer-bottom-right {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 576px) {
+  .site-footer {
+    padding-top: 32px;
+  }
+  
+  .footer-section-title {
+    font-size: 1.125rem;
+  }
+}

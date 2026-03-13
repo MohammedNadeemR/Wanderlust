@@ -1,0 +1,114 @@
+/* ========================================
+   SHOW PAGE - Listing Details
+   ======================================== */
+.listing-title {
+  font-weight: 600;
+  font-size: 1.625rem;
+  color: var(--airbnb-hackberry);
+  margin-bottom: 4px;
+}
+
+.show-card {
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.show-img {
+  width: 100%;
+  height: 50vh;
+  min-height: 400px;
+  object-fit: cover;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+}
+
+.show-img:hover {
+  opacity: 0.95;
+}
+
+.listing-info {
+  padding: 24px 0;
+}
+
+.listing-info h4 {
+  font-weight: 600;
+  font-size: 1.375rem;
+  color: var(--airbnb-hackberry);
+  margin-bottom: 16px;
+}
+
+.listing-description {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--airbnb-hof);
+}
+
+/* Price Card - Booking Widget Style */
+.price-card {
+  border: 1px solid var(--airbnb-silver);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-medium);
+  position: sticky;
+  top: 100px;
+  background: var(--airbnb-white);
+}
+
+.price-tag {
+  font-weight: 600;
+  font-size: 1.375rem;
+  color: var(--airbnb-hackberry);
+}
+
+.price-card .text-muted {
+  font-size: 0.875rem;
+}
+
+.price-card hr {
+  border-color: var(--airbnb-kazan);
+  margin: 16px 0;
+}
+
+.price-card .btn-dark {
+  background-color: var(--airbnb-hackberry);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 12px;
+  transition: var(--transition);
+}
+
+.price-card .btn-dark:hover {
+  background-color: #000;
+}
+
+.price-card .btn-outline-danger {
+  border: 1px solid var(--airbnb-silver);
+  color: var(--airbnb-hof);
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 12px;
+  transition: var(--transition);
+}
+
+.price-card .btn-outline-danger:hover {
+  background-color: #FFF0F0;
+  border-color: var(--error);
+  color: var(--error);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .show-img {
+    height: 40vh;
+    min-height: 280px;
+  }
+  
+  .listing-title {
+    font-size: 1.375rem;
+  }
+  
+  .price-card {
+    position: static;
+    margin-top: 24px;
+  }
+}

@@ -1,0 +1,93 @@
+<%# ============================================================ %>
+<%# listings/edit.ejs — Edit Existing Listing Form                %>
+<%# ============================================================ %>
+<%# Pre-fills a form with the current listing data and POSTs to   %>
+<%# /listings/:id?_method=PUT (method-override converts to PUT).  %>
+<%# Shows a thumbnail of the current image; user can optionally   %>
+<%# upload a replacement. Re-geocodes location on save.           %>
+<%# Fields: title, description, current image preview, new image  %>
+<%#         upload, price, country, location, category dropdown.  %>
+<%# Only accessible to logged-in owner (isLoggedIn + isOwner).    %>
+<%# Data passed from controller: listing, originalImageUrl        %>
+<%# ============================================================ %>
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4">
+    <div class="col-lg-6 offset-lg-3">
+        <div class="form-card p-4">
+            <!-- Form Header -->
+            <h3 class="form-heading mb-4">
+                <i class="fa-solid fa-pen-to-square"></i> Edit listing
+            </h3>
+            <p style="color: #767676; margin-bottom: 24px;">Update your listing details</p>
+            <!-- Edit Form — POSTs to /listings/:id?_method=PUT (method-override turns it into a PUT request) -->
+            <form method="post" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Listing Title</label>
+                    <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control" placeholder="Give your place a catchy title" required>
+                    <div class="invalid-feedback">Please enter a title.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="textarea" class="form-label">Description</label>
+                    <textarea name="listing[description]" class="form-control" rows="4" placeholder="Describe what makes your place special" required><%= listing.description %></textarea>
+                    <div class="invalid-feedback">Please enter a description.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Current Image</label>
+                    <div class="edit-image-preview">
+                        <img src="<%= originalImageUrl %>" alt="<%= listing.title %>">
+                        <div class="edit-image-overlay">
+                            <i class="fa-solid fa-image"></i>
+                            <span>Current cover photo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="image" class="form-label">Replace Image</label>
+                    <div class="edit-upload-box">
+                        <input name="image" id="image" type="file" class="form-control" accept="image/*">
+                        <p class="edit-upload-hint"><i class="fa-solid fa-cloud-arrow-up"></i> JPG, PNG — max 5MB</p>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="mb-3 col-md-6">
+                        <label for="price" class="form-label">Price Per Night</label>
+                        <div class="input-group">
+                            <span class="input-group-text">&#8377;</span>
+                            <input name="listing[price]" value="<%= listing.price %>" type="number" class="form-control" placeholder="0" required>
+                        </div>
+                        <div class="invalid-feedback">Please enter a price.</div>
+                    </div>
+                    <div class="mb-3 col-md-6">
+                        <label for="country" class="form-label">Country</label>
+                        <input name="listing[country]" value="<%= listing.country %>" type="text" class="form-control" placeholder="India" required>
+                        <div class="invalid-feedback">Please enter a country.</div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="location" class="form-label">Location</label>
+                    <input name="listing[location]" value="<%= listing.location %>" type="text" class="form-control" placeholder="City or specific area" required>
+                    <div class="invalid-feedback">Please enter a location.</div>
+                </div>
+                <div class="mb-4">
+                    <label for="category" class="form-label">Category</label>
+                    <select name="listing[category]" class="form-control">
+                        <option value="">Select a category</option>
+                        <% const cats = ["Trending","Rooms","Iconic Cities","Mountains","Castles","Amazing Pools","Camping","Farms","Arctic","Domes","Boats"]; %>
+                        <% for (let c of cats) { %>
+                            <option value="<%= c %>" <%= listing.category === c ? 'selected' : '' %>><%= c %></option>
+                        <% } %>
+                    </select>
+                </div>
+                <div class="d-grid gap-2">
+                    <button class="btn add-btn">
+                        Save Changes
+                    </button>
+                    <a href="/listings/<%= listing._id %>" class="btn btn-outline-secondary" style="border-radius: 8px;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

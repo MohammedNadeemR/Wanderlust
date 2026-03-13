@@ -1,0 +1,395 @@
+/* ========================================
+   REVIEWS SECTION - Airbnb Style
+   ======================================== */
+.reviews-section {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid var(--airbnb-kazan);
+}
+
+.section-header {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-weight: 600;
+  font-size: 1.375rem;
+  color: var(--airbnb-hackberry);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section-title i {
+  color: var(--airbnb-rausch);
+}
+
+/* Review Form Card */
+.review-form-card {
+  background: var(--airbnb-white);
+  border: 1px solid var(--airbnb-silver);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.form-card-title {
+  font-weight: 600;
+  font-size: 1.125rem;
+  color: var(--airbnb-hackberry);
+  margin-bottom: 20px;
+}
+
+.rating-input-group {
+  margin-bottom: 20px;
+}
+
+.rating-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--airbnb-hackberry);
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* Star Rating Input - Airbnb Gold */
+.star-rating {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.star-rating input {
+  display: none;
+}
+
+.star-label {
+  cursor: pointer;
+  font-size: 1.75rem;
+  color: var(--airbnb-silver);
+  transition: var(--transition);
+}
+
+.star-label:hover,
+.star-label:hover ~ .star-label,
+.star-rating input:checked ~ .star-label {
+  color: var(--star-gold);
+}
+
+/* Review Textarea */
+.comment-input-group {
+  margin-bottom: 20px;
+}
+
+.review-textarea {
+  border: 1px solid var(--airbnb-silver);
+  border-radius: 8px;
+  resize: none;
+  transition: var(--transition);
+  padding: 16px;
+}
+
+.review-textarea:hover {
+  border-color: var(--airbnb-hackberry);
+}
+
+.review-textarea:focus {
+  border-color: var(--airbnb-hackberry);
+  box-shadow: 0 0 0 2px var(--airbnb-hackberry);
+}
+
+.review-textarea::placeholder {
+  color: var(--airbnb-foggy);
+}
+
+/* Submit Button */
+.submit-review-btn {
+  background: linear-gradient(to right, #E61E4D 0%, #E31C5F 50%, #D70466 100%);
+  color: var(--airbnb-white);
+  border: none;
+  border-radius: 8px;
+  padding: 14px 24px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.submit-review-btn:hover {
+  box-shadow: var(--shadow-medium);
+  color: var(--airbnb-white);
+}
+
+.submit-review-btn i {
+  margin-right: 8px;
+}
+
+/* Reviews Summary Stats */
+.reviews-summary {
+  background: #F7F7F7;
+  border-radius: var(--border-radius);
+  padding: 20px 32px;
+  border: 1px solid var(--airbnb-kazan);
+}
+
+.summary-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-number {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--airbnb-hackberry);
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: var(--airbnb-foggy);
+}
+
+.stat-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--airbnb-silver);
+}
+
+.stat-item .star-filled {
+  color: var(--star-gold);
+  font-size: 1rem;
+}
+
+/* Reviews Grid */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+@media (max-width: 768px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .review-form-card {
+    padding: 20px;
+  }
+}
+
+/* Modern Review Card */
+.review-card-modern {
+  background: var(--airbnb-white);
+  border: 1px solid var(--airbnb-kazan);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  transition: var(--transition);
+}
+
+.review-card-modern:hover {
+  box-shadow: var(--shadow-light);
+}
+
+.review-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.reviewer-info-modern {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reviewer-avatar-modern {
+  width: 48px;
+  height: 48px;
+  background: var(--airbnb-hackberry);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--airbnb-white);
+  font-size: 1.25rem;
+}
+
+.reviewer-avatar-modern i {
+  display: block;
+}
+
+.reviewer-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.reviewer-name-modern {
+  font-weight: 600;
+  color: var(--airbnb-hackberry);
+  font-size: 1rem;
+}
+
+.review-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.review-date {
+  font-size: 0.8125rem;
+  color: var(--airbnb-foggy);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.review-date i {
+  font-size: 0.75rem;
+}
+
+.review-rating-badge {
+  background: var(--airbnb-hackberry);
+  color: var(--airbnb-white);
+  padding: 6px 10px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.review-rating-badge i {
+  color: var(--star-gold);
+  font-size: 0.75rem;
+}
+
+.review-stars-display {
+  margin-bottom: 12px;
+}
+
+.review-stars-display .star-active {
+  color: var(--star-gold);
+  font-size: 0.8125rem;
+}
+
+.review-stars-display .star-inactive {
+  color: var(--airbnb-silver);
+  font-size: 0.8125rem;
+}
+
+.review-content {
+  flex: 1;
+}
+
+.review-text {
+  color: var(--airbnb-hof);
+  line-height: 1.5;
+  font-size: 0.9375rem;
+  margin: 0;
+}
+
+.review-card-footer {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--airbnb-kazan);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-delete-review {
+  background: transparent;
+  border: 1px solid var(--airbnb-silver);
+  color: var(--airbnb-hof);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.btn-delete-review:hover {
+  background: #FFF0F0;
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.btn-delete-review i {
+  margin-right: 6px;
+  font-size: 0.75rem;
+}
+
+/* No Reviews State */
+.no-reviews-modern {
+  text-align: center;
+  padding: 64px 32px;
+  background: #F7F7F7;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--airbnb-kazan);
+}
+
+.no-reviews-icon {
+  width: 72px;
+  height: 72px;
+  background: var(--airbnb-white);
+  border: 1px solid var(--airbnb-silver);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.no-reviews-icon i {
+  font-size: 1.75rem;
+  color: var(--airbnb-foggy);
+}
+
+.no-reviews-modern h5 {
+  color: var(--airbnb-hackberry);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.no-reviews-modern p {
+  color: var(--airbnb-foggy);
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+/* Form Validation */
+.rating-input-group .invalid-feedback {
+  display: none;
+  margin-top: 8px;
+  color: var(--error);
+  font-size: 0.8125rem;
+}
+
+.was-validated .rating-input-group input:invalid ~ .invalid-feedback {
+  display: block;
+}
+
+.was-validated .review-textarea:valid {
+  border-color: var(--success);
+}
+
+.was-validated .review-textarea:invalid {
+  border-color: var(--error);
+}
+
+.was-validated .review-textarea:focus:valid {
+  box-shadow: 0 0 0 2px var(--success);
+}
+
+.was-validated .review-textarea:focus:invalid {
+  box-shadow: 0 0 0 2px var(--error);
+}

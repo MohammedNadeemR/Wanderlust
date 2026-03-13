@@ -1,0 +1,72 @@
+/* ========================================
+   ERROR PAGE
+   ======================================== */
+.error-card {
+  background: var(--airbnb-white);
+  border-radius: var(--border-radius-lg);
+  padding: 48px 32px;
+  box-shadow: var(--shadow-light);
+  border: 1px solid var(--airbnb-kazan);
+  text-align: center;
+}
+
+.error-icon-wrapper {
+  width: 88px;
+  height: 88px;
+  background: linear-gradient(to right, #E61E4D 0%, #E31C5F 50%, #D70466 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+}
+
+.error-icon-wrapper i {
+  font-size: 2rem;
+  color: var(--airbnb-white);
+}
+
+.error-code {
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--airbnb-hackberry);
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.error-title {
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--airbnb-hackberry);
+  margin-bottom: 12px;
+}
+
+.error-message {
+  color: var(--airbnb-foggy);
+  font-size: 1rem;
+  max-width: 400px;
+  margin: 0 auto 32px;
+  line-height: 1.5;
+}
+
+.error-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.error-btn {
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.error-btn:hover {
+  transform: scale(1.02);
+}
+
+.error-btn i {
+  margin-right: 8px;
+}

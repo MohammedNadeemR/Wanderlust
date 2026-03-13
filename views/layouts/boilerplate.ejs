@@ -1,0 +1,64 @@
+<%# ============================================================ %>
+<%# layouts/boilerplate.ejs — Master Layout Template              %>
+<%# ============================================================ %>
+<%# Every page wraps its content with this layout (via ejs-mate). %>
+<%# Includes: navbar, flash messages, page content, footer.       %>
+<%# External resources: Bootstrap 5.3, Font Awesome 7, Mapbox GL, %>
+<%# Flatpickr, Google Fonts (Plus Jakarta Sans), custom CSS/JS.   %>
+<%# ============================================================ %>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Wanderlust</title>
+
+    <!-- Bootstrap 5.3 CSS — responsive grid, components, utilities -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Custom CSS — all project styles -->
+    <link rel="stylesheet" href="/css/style.css">
+
+    <!-- Font Awesome 7 — icons (stars, maps, trash, etc.) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Google Fonts — Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet">
+
+    <!-- Mapbox GL JS — interactive maps on index & show pages -->
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.js"></script>
+
+    <!-- Flatpickr — date pickers for booking on the show page -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+
+<body>
+    <%# Navigation bar — includes logo, search bar, auth links %>
+    <%- include("../includes/navbar.ejs") %>
+        <div class="container">
+            <%# Flash messages — success/error alerts shown after redirects %>
+            <%- include("../includes/flash.ejs") %> <%- body %>
+        </div>
+        <%# Footer — inspiration links, social, copyright %>
+        <%- include("../includes/footer.ejs") %>
+
+            <!-- Bootstrap JS Bundle — needed for navbar toggle, dropdowns, modals -->
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+                integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+                crossorigin="anonymous"></script>
+
+            <!-- Custom JS — Bootstrap form validation + auto-dismiss flash alerts -->
+            <script src="/js/script.js"></script>
+</body>
+
+</html>

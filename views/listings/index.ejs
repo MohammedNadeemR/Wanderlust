@@ -1,0 +1,199 @@
+<%# ============================================================ %>
+<%# listings/index.ejs — Main Listings Page                       %>
+<%# ============================================================ %>
+<%# Displays all property listings with:                          %>
+<%#   1. Category filter bar (Trending, Rooms, Mountains, etc.)   %>
+<%#   2. Cluster map (Mapbox) showing all listings on a map       %>
+<%#   3. Search results header (if a search query is active)      %>
+<%#   4. Price filter & sort bar (min/max price, sort order)      %>
+<%#   5. Listings grid — card for each listing (image, title,     %>
+<%#      location, price per night)                               %>
+<%# Data passed from controller: allListings, category,           %>
+<%#   searchQuery, mapToken, currentSort, minPrice, maxPrice      %>
+<%# ============================================================ %>
+
+<% layout("/layouts/boilerplate") %>
+
+<!-- ========== Category Filter Bar ========== -->
+<!-- Horizontal row of category icons; clicking one filters listings via ?category=... -->
+<div class="category-bar">
+    <a href="/listings" class="category-item <%= !category ? 'active' : '' %>">
+        <i class="fa-solid fa-border-all"></i>
+        <span>All</span>
+    </a>
+    <a href="/listings?category=Trending" class="category-item <%= category === 'Trending' ? 'active' : '' %>">
+        <i class="fa-solid fa-fire"></i>
+        <span>Trending</span>
+    </a>
+    <a href="/listings?category=Rooms" class="category-item <%= category === 'Rooms' ? 'active' : '' %>">
+        <i class="fa-solid fa-door-open"></i>
+        <span>Rooms</span>
+    </a>
+    <a href="/listings?category=Iconic Cities" class="category-item <%= category === 'Iconic Cities' ? 'active' : '' %>">
+        <i class="fa-solid fa-city"></i>
+        <span>Iconic Cities</span>
+    </a>
+    <a href="/listings?category=Mountains" class="category-item <%= category === 'Mountains' ? 'active' : '' %>">
+        <i class="fa-solid fa-mountain-sun"></i>
+        <span>Mountains</span>
+    </a>
+    <a href="/listings?category=Castles" class="category-item <%= category === 'Castles' ? 'active' : '' %>">
+        <i class="fa-solid fa-chess-rook"></i>
+        <span>Castles</span>
+    </a>
+    <a href="/listings?category=Amazing Pools" class="category-item <%= category === 'Amazing Pools' ? 'active' : '' %>">
+        <i class="fa-solid fa-water-ladder"></i>
+        <span>Amazing Pools</span>
+    </a>
+    <a href="/listings?category=Camping" class="category-item <%= category === 'Camping' ? 'active' : '' %>">
+        <i class="fa-solid fa-campground"></i>
+        <span>Camping</span>
+    </a>
+    <a href="/listings?category=Farms" class="category-item <%= category === 'Farms' ? 'active' : '' %>">
+        <i class="fa-solid fa-tractor"></i>
+        <span>Farms</span>
+    </a>
+    <a href="/listings?category=Arctic" class="category-item <%= category === 'Arctic' ? 'active' : '' %>">
+        <i class="fa-regular fa-snowflake"></i>
+        <span>Arctic</span>
+    </a>
+    <a href="/listings?category=Domes" class="category-item <%= category === 'Domes' ? 'active' : '' %>">
+        <i class="fa-solid fa-igloo"></i>
+        <span>Domes</span>
+    </a>
+    <a href="/listings?category=Boats" class="category-item <%= category === 'Boats' ? 'active' : '' %>">
+        <i class="fa-solid fa-sailboat"></i>
+        <span>Boats</span>
+    </a>
+</div>
+
+<!-- ========== Cluster Map Section ========== -->
+<!-- Interactive Mapbox GL map showing all listings as clustered pins -->
+<!-- Map data and token are passed to /js/clusterMap.js at the bottom of this file -->
+<div class="cluster-map-section mt-3">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="cluster-map-title"><i class="fa-solid fa-map-location-dot"></i> Explore on Map</h5>
+        <button class="btn btn-sm cluster-toggle-btn" id="toggleMap">
+            <i class="fa-solid fa-chevron-up" id="toggleIcon"></i>
+        </button>
+    </div>
+    <div id="cluster-map"></div>
+</div>
+
+<!-- ========== Search Results Header ========== -->
+<!-- Shown only when a search query (?q=...) is active; displays match count and a "Clear" link -->
+<% if (searchQuery) { %>
+    <div class="search-results-header mt-3 mb-2">
+        <p style="color: var(--airbnb-foggy);">Showing results for "<strong><%= searchQuery %></strong>" &mdash; <%= allListings.length %> listing<%= allListings.length !== 1 ? 's' : '' %> found
+        <a href="/listings" style="color: var(--airbnb-rausch); margin-left: 8px;">Clear</a></p>
+    </div>
+<% } %>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="listings-heading">Places to stay</h2>
+            <a href="/listings/new" class="btn add-btn">
+                <i class="fa-solid fa-plus"></i> Add New
+            </a>
+        </div>
+        <!-- ========== Price Filter & Sort Bar ========== -->
+        <!-- Form sends GET /listings with minPrice, maxPrice, sort, category, and q params -->
+        <div class="filter-sort-bar">
+            <form action="/listings" method="get" class="filter-form" id="filterForm">
+                <% if (category) { %>
+                    <input type="hidden" name="category" value="<%= category %>">
+                <% } %>
+                <% if (searchQuery) { %>
+                    <input type="hidden" name="q" value="<%= searchQuery %>">
+                <% } %>
+                <div class="filter-group">
+                    <label class="filter-label"><i class="fa-solid fa-indian-rupee-sign"></i> Min</label>
+                    <input type="number" name="minPrice" class="filter-input" placeholder="0" value="<%= minPrice %>" min="0">
+                </div>
+                <span class="filter-dash">&ndash;</span>
+                <div class="filter-group">
+                    <label class="filter-label"><i class="fa-solid fa-indian-rupee-sign"></i> Max</label>
+                    <input type="number" name="maxPrice" class="filter-input" placeholder="Any" value="<%= maxPrice %>" min="0">
+                </div>
+                <div class="filter-group sort-group">
+                    <label class="filter-label"><i class="fa-solid fa-arrow-up-wide-short"></i> Sort</label>
+                    <select name="sort" class="filter-select">
+                        <option value="">Relevant</option>
+                        <option value="price_asc" <%= currentSort === 'price_asc' ? 'selected' : '' %>>Price: Low → High</option>
+                        <option value="price_desc" <%= currentSort === 'price_desc' ? 'selected' : '' %>>Price: High → Low</option>
+                        <option value="newest" <%= currentSort === 'newest' ? 'selected' : '' %>>Newest First</option>
+                    </select>
+                </div>
+                <button type="submit" class="filter-apply-btn">
+                    <i class="fa-solid fa-sliders"></i> Apply
+                </button>
+                <% if (minPrice || maxPrice || currentSort) { %>
+                    <a href="/listings<%= category ? '?category=' + encodeURIComponent(category) : '' %><%= searchQuery ? (category ? '&' : '?') + 'q=' + encodeURIComponent(searchQuery) : '' %>" class="filter-clear-btn">
+                        <i class="fa-solid fa-xmark"></i> Clear
+                    </a>
+                <% } %>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ========== Listings Grid ========== -->
+<!-- If no listings match the current filters, show a "no results" message -->
+<!-- Otherwise, loop through allListings and render a card for each one -->
+<% if (allListings.length === 0) { %>
+    <div class="no-results-box">
+        <i class="fa-solid fa-magnifying-glass" style="font-size: 2.5rem; color: var(--airbnb-silver);"></i>
+        <h4 style="margin-top: 16px; color: var(--airbnb-hof);">No listings found</h4>
+        <p style="color: var(--airbnb-foggy);">Try adjusting your search or filters to find what you're looking for.</p>
+        <a href="/listings" class="btn add-btn mt-2">View all listings</a>
+    </div>
+<% } else { %>
+<div class="listings-grid">
+    <% for(let listing of allListings){ %>
+    <% const isSaved = favoriteListingIds && favoriteListingIds.includes(listing._id.toString()); %>
+    <a href="/listings/<%= listing._id %>" class="listing-link">
+        <div class="listing-card">
+            <div class="card-img-wrapper">
+                <img src="<%= listing.image.url %>" class="card-img" alt="<%= listing.title %>" loading="lazy">
+                <button
+                    class="wishlist-btn"
+                    onclick="event.preventDefault(); event.stopPropagation(); window.location.href='/listings/<%= listing._id %>/favorite?redirect=<%= encodeURIComponent(currentPath) %>';"
+                    aria-label="Toggle favorite"
+                >
+                    <i class="fa-<%= isSaved ? 'solid' : 'regular' %> fa-heart"></i>
+                </button>
+                <% if (listing.category) { %>
+                    <span class="card-category-badge"><%= listing.category %></span>
+                <% } %>
+            </div>
+            <div class="card-info">
+                <div class="card-header-row">
+                    <h3 class="card-title"><%= listing.title %></h3>
+                    <div class="card-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <span>New</span>
+                    </div>
+                </div>
+                <p class="card-location"><%= listing.location %>, <%= listing.country %></p>
+                <p class="card-price">
+                    <span class="price-amount">&#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %></span>
+                    <span class="price-night">night</span>
+                </p>
+            </div>
+        </div>
+    </a>
+    <% } %>
+</div>
+<% } %>
+
+<!-- ========== Pass Data to Client-Side JS ========== -->
+<!-- mapToken: Mapbox access token for the cluster map -->
+<!-- listings: JSON array of all listings (used by clusterMap.js to place markers) -->
+<script>
+    const mapToken = '<%= mapToken %>';
+    const listings = <%- JSON.stringify(allListings).replace(/</g, '\\u003c') %>;
+    mapboxgl.accessToken = mapToken;
+</script>
+<!-- clusterMap.js: initialises the Mapbox cluster map above using the listings data -->
+<script src="/js/clusterMap.js"></script>

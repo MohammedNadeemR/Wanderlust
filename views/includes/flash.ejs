@@ -1,0 +1,24 @@
+<%# ============================================================ %>
+<%# includes/flash.ejs — Flash Message Alerts                     %>
+<%# ============================================================ %>
+<%# Displays success (green) and error (red) flash messages.       %>
+<%# These are set via req.flash() in controllers/middleware and    %>
+<%# passed to views via res.locals.success / res.locals.error.     %>
+<%# Auto-dismissed after 5 seconds by script.js.                  %>
+<%# ============================================================ %>
+
+<% if(success && success.length) { %>
+<!-- Success alert — shown after actions like "Listing Created!", "Welcome back!" -->
+<div class="alert alert-success alert-dismissible fade show" role="alert">
+    <%= success %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+<% } %>
+
+<% if(error && error.length) { %>
+<!-- Error alert — shown for auth failures, validation errors, etc. -->
+<div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <%= error %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+<% } %>

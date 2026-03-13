@@ -1,0 +1,86 @@
+<%# ============================================================ %>
+<%# listings/new.ejs — Create New Listing Form                    %>
+<%# ============================================================ %>
+<%# Renders a form that POSTs to /listings (multipart/form-data   %>
+<%# because of the image upload handled by Multer → Cloudinary).  %>
+<%# Fields: title, description, image file, price, country,       %>
+<%#         location, category (optional dropdown).               %>
+<%# Uses Bootstrap "needs-validation" for client-side checks;     %>
+<%# server-side validation is handled by Joi in middleware.js.    %>
+<%# Only accessible to logged-in users (isLoggedIn middleware).   %>
+<%# ============================================================ %>
+
+<% layout("/layouts/boilerplate") %>
+
+<div class="row mt-4">
+    <div class="col-lg-6 offset-lg-3">
+        <div class="form-card p-4">
+            <!-- Form Header -->
+            <h3 class="form-heading mb-4">
+                <i class="fa-solid fa-house-circle-check"></i> List your place
+            </h3>
+            <p style="color: #767676; margin-bottom: 24px;">Share your space with travelers from around the world</p>
+            <!-- New Listing Form — POSTs multipart data to /listings -->
+            <!-- enctype="multipart/form-data" is required for image file uploads -->
+            <form method="post" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Listing Title</label>
+                    <input name="listing[title]" type="text" class="form-control" placeholder="Give your place a catchy title" required>
+                    <div class="invalid-feedback">Please enter a title.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="textarea" class="form-label">Description</label>
+                    <textarea name="listing[description]" class="form-control" rows="4" placeholder="Describe what makes your place special" required></textarea>
+                    <div class="invalid-feedback">Please enter a description.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="image" class="form-label">Upload Listing Image</label>
+                    <input name="image" type="file" class="form-control" required >
+                </div>
+                <div class="row">
+                    <div class="mb-3 col-md-6">
+                        <label for="price" class="form-label">Price Per Night</label>
+                        <div class="input-group">
+                            <span class="input-group-text">&#8377;</span>
+                            <input name="listing[price]" type="number" class="form-control" placeholder="0" required>
+                        </div>
+                        <div class="invalid-feedback">Please enter a price.</div>
+                    </div>
+                    <div class="mb-3 col-md-6">
+                        <label for="country" class="form-label">Country</label>
+                        <input name="listing[country]" type="text" class="form-control" placeholder="India" required>
+                        <div class="invalid-feedback">Please enter a country.</div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="location" class="form-label">Location</label>
+                    <input name="listing[location]" type="text" class="form-control" placeholder="City or specific area" required>
+                    <div class="invalid-feedback">Please enter a location.</div>
+                </div>
+                <div class="mb-4">
+                    <label for="category" class="form-label">Category</label>
+                    <select name="listing[category]" class="form-control">
+                        <option value="">Select a category</option>
+                        <option value="Trending">Trending</option>
+                        <option value="Rooms">Rooms</option>
+                        <option value="Iconic Cities">Iconic Cities</option>
+                        <option value="Mountains">Mountains</option>
+                        <option value="Castles">Castles</option>
+                        <option value="Amazing Pools">Amazing Pools</option>
+                        <option value="Camping">Camping</option>
+                        <option value="Farms">Farms</option>
+                        <option value="Arctic">Arctic</option>
+                        <option value="Domes">Domes</option>
+                        <option value="Boats">Boats</option>
+                    </select>
+                </div>
+                <div class="d-grid gap-2">
+                    <button class="btn add-btn">
+                        Create Listing
+                    </button>
+                    <a href="/listings" class="btn btn-outline-secondary" style="border-radius: 8px;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
